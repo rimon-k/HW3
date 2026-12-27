@@ -7,11 +7,11 @@ public class Polynomial {
 
 	// TODO (Question 1): add the field(s) that represent the polynomial. Use arrays only.
 
-	/*
-	 * Creates the zero polynomial: p(x) = 0 for every x.
+	private double[] coefficients;
+	/* Creates the zero polynomiaxl: p(x) = 0 for every x.
 	 */
 	public Polynomial() {
-		// TODO (Question 1): implement
+		this.coefficients = new double[]{0.0};
 	}
 
 	/*
@@ -22,7 +22,8 @@ public class Polynomial {
 	 * @post: later changes to the given array do not change this polynomial
 	 */
 	public Polynomial(double[] coefficients) {
-		// TODO (Question 1): implement
+		this.coefficients = Arrays.copyOf(coefficients, coefficients.length);
+
 	}
 
 	/*
@@ -30,8 +31,14 @@ public class Polynomial {
 	 * The degree of the zero polynomial is 0.
 	 */
 	public int getDegree() {
-		// TODO (Question 1): implement
-		return 0;
+		int deg=0;
+		for(int i=0;i<coefficients.length;i++){
+			if(coefficients[i]!=0){
+				deg=i;
+			}
+
+		}
+		return deg;
 	}
 
 	/*
@@ -42,7 +49,10 @@ public class Polynomial {
 	 */
 	public double getCoefficient(int n) {
 		// TODO (Question 1): implement
-		return 0.0;
+		if(n>coefficients.length-1){
+			return 0.0;
+		}
+		return coefficients[n];
 	}
 
 	/*
@@ -53,6 +63,14 @@ public class Polynomial {
 	 */
 	public void setCoefficient(int n, double c) {
 		// TODO (Question 2): implement
+		if(n>=coefficients.length){
+			double[] newCoefficiants=new double[n+1];
+			for(int i=0;i<coefficients.length;i++){
+				newCoefficiants[i]=coefficients[i];
+			}
+			this.coefficients=newCoefficiants;
+		}
+		coefficients[n]=c;
 	}
 
 	/*
@@ -61,8 +79,13 @@ public class Polynomial {
 	 * @post: this polynomial and the given polynomial are not changed
 	 */
 	public Polynomial adds(Polynomial polynomial) {
-		// TODO (Question 3): implement
-		return null;
+		// TODO (Question 3): implement 
+		int maxDeg=Math.max(this.getDegree(),polynomial.getDegree());
+		Polynomial ret=new Polynomial();
+		for (int i=0;i<=maxDeg;i++){
+			ret.setCoefficient(i, this.getCoefficient(i)+polynomial.getCoefficient(i));
+		}
+		return ret;
 	}
 
 	/*
@@ -72,7 +95,11 @@ public class Polynomial {
 	 */
 	public Polynomial multiply(double a) {
 		// TODO (Question 3): implement
-		return null;
+		Polynomial ret=new Polynomial();
+		for(int i=0;i<=this.getDegree();i++){
+			ret.setCoefficient(i, this.getCoefficient(i)*a);
+		}
+		return ret;
 	}
 
 	/*
@@ -80,7 +107,11 @@ public class Polynomial {
 	 */
 	public double computePolynomial(double x) {
 		// TODO (Question 4): implement
-		return 0.0;
+		double ret=0.0;
+		for (int i=0;i<=this.getDegree();i++){
+			ret+=this.getCoefficient(i)*Math.pow(x,i);
+		}
+		return ret;
 	}
 
 	/*
@@ -92,9 +123,12 @@ public class Polynomial {
 	 */
 	public Polynomial getFirstDerivation() {
 		// TODO (Question 5): implement
-		return null;
+		Polynomial ret=new Polynomial();
+		for(int i=0;i<this.getDegree();i++){
+			ret.setCoefficient(i, this.getCoefficient(i+1)*(i+1));
+		}
+		return ret;
 	}
-
 	/*
 	 * Returns true if and only if x is an extremum point (a local minimum or a local maximum)
 	 * of this polynomial, according to this test: the value of the first derivative at x
@@ -102,6 +136,8 @@ public class Polynomial {
 	 */
 	public boolean isExtrema(double x) {
 		// TODO (Question 6): implement
-		return false;
+		Polynomial firstDev=this.getFirstDerivation();
+		Polynomial secDev=firstDev.getFirstDerivation();
+		return firstDev.computePolynomial(x)==0.0 && secDev.computePolynomial(x)!=0;
 	}
 }
